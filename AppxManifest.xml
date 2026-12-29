@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+ xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+ xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap com desktop4 desktop5 rescap">
+  <Identity Name="M2NewClassic.PMLShellExtension"
+    Publisher="CN=M2NewClassic, OID.2.25.311729368913984317654407730594956997722=1"
+    Version="1.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>PackMakerLite Explorer</DisplayName>
+    <PublisherDisplayName>M2NewClassic</PublisherDisplayName>
+    <Logo>Logo50.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="de-DE"/><Resource Language="en-US"/></Resources>
+  <Applications>
+    <Application Id="PML" Executable="PMLRunner.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="PackMakerLite" Description="PackMakerLite Explorer"
+        Square150x150Logo="Logo150.png" Square44x44Logo="Logo44.png"
+        BackgroundColor="transparent" AppListEntry="none" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="PackMakerLite Explorer">
+              <com:Class Id="BC42804E-9E9B-4A9D-99E2-8A79067F2472" Path="PMLShellExtension.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type="Directory">
+              <desktop5:Verb Id="PMLPack" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".eix">
+              <desktop5:Verb Id="PMLUnpackEix" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".epk">
+              <desktop5:Verb Id="PMLUnpackEpk" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>

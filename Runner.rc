@@ -1,0 +1,13 @@
+#include <windows.h>
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE
+BEGIN
+    201 "PML - Exit code"
+    202 "Press any key to close."
+END
+LANGUAGE LANG_GERMAN, SUBLANG_GERMAN
+STRINGTABLE
+BEGIN
+    201 "PML - Exitcode"
+    202 "Zum Schliessen eine Taste druecken."
+END
