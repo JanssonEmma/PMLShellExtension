@@ -29,15 +29,24 @@ gegebenenfalls ab- und wieder anmelden. Das Skript beendet den Explorer nicht.
 
 ## Verhalten
 
-| Einzelne Auswahl | Menüpunkt | Aufruf im übergeordneten Ordner |
+| Beispiel pro Eintrag | Menüpunkt | Aufruf im übergeordneten Ordner |
 | --- | --- | --- |
 | Ordner `locale.de` | PML Pack | `PackMakerLite.exe --nolog --parallel -p "locale.de"` |
 | `locale.de.eix` oder `locale.de.epk` | PML Unpack | `PackMakerLite.exe --nolog --parallel -u "locale.de"` |
 
 Windows bestimmt die genaue Position und Gruppierung im Menü.
-Bei Mehrfachauswahl, Laufwerkswurzeln und virtuellen Einträgen bleibt der Befehl ausgeblendet.
+Mit **Umschalt** oder **Strg** mehrere Ordner oder mehrere Packdateien markieren
+und auf einen markierten Eintrag rechtsklicken. Bei einer Mischung aus Ordnern
+und Dateien, anderen Dateitypen, Laufwerkswurzeln oder virtuellen Einträgen
+bleibt der Befehl ausgeblendet.
+
+Der Runner verarbeitet die Auswahl nacheinander in einem Konsolenfenster.
+Er zeigt den Fortschritt als `[1/3]` mit dem jeweiligen Pfad an. Sind beide
+Hälften eines Archivs markiert, entpackt er es nur einmal. Gleichnamige Archive
+in verschiedenen Verzeichnissen bleiben getrennt. Nach einem Fehler laufen die
+übrigen Aufträge weiter. Am Ende bleibt der erste Fehlercode sichtbar.
 Die DLL implementiert IExplorerCommand im COM-Surrogat. Der Runner startet das
-Programm direkt ohne cmd.exe. Bei Exitcode 0 schließt sich das Konsolenfenster
+Programm direkt ohne cmd.exe. Wenn alle Aufträge erfolgreich waren, schließt sich das Konsolenfenster
 automatisch. Bei Fehlern bleibt der Exitcode bis zum Tastendruck sichtbar.
 Änderungen an den alten BAT-Dateien wirken nur auf die klassischen Einträge.
 Für das Entpacken sollten beide Teile des Archivs im selben Ordner liegen.

@@ -18,17 +18,21 @@ inline Action classify(const fs::path& path, bool directory)
         ? Action::Unpack : Action::None;
 }
 
-inline DWORD launch(const fs::path& exe, std::wstring args, const fs::path& cwd, bool wait)
+inline DWORD launch(const fs::path& exe, const std::wstring& args, const fs::path& cwd,
+                    LPPROC_THREAD_ATTRIBUTE_LIST runnerAttributes = nullptr)
 {
     std::wstring cmd = L"\"" + exe.native() + L"\" " + args;
-    STARTUPINFOW si{ sizeof(si) };
+    STARTUPINFOEXW si{};
+    si.StartupInfo.cb = runnerAttributes ? sizeof(si) : sizeof(STARTUPINFOW);
+    si.lpAttributeList = runnerAttributes;
     PROCESS_INFORMATION pi{};
-    if (!CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, FALSE,
-        wait ? 0 : CREATE_NEW_CONSOLE, nullptr, cwd.c_str(), &si, &pi))
+    if (!CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, runnerAttributes != nullptr,
+        runnerAttributes ? CREATE_NEW_CONSOLE | EXTENDED_STARTUPINFO_PRESENT : 0,
+        nullptr, cwd.c_str(), &si.StartupInfo, &pi))
         return GetLastError();
     CloseHandle(pi.hThread);
     DWORD result = 0;
-    if (wait && (WaitForSingleObject(pi.hProcess, INFINITE) != WAIT_OBJECT_0 ||
+    if (!runnerAttributes && (WaitForSingleObject(pi.hProcess, INFINITE) != WAIT_OBJECT_0 ||
                  !GetExitCodeProcess(pi.hProcess, &result)))
         result = GetLastError();
     CloseHandle(pi.hProcess);

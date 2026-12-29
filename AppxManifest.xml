@@ -37,10 +37,10 @@
               <desktop5:Verb Id="PMLPack" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
             </desktop5:ItemType>
             <desktop5:ItemType Type=".eix">
-              <desktop5:Verb Id="PMLUnpackEix" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
+              <desktop5:Verb Id="PMLUnpack" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
             </desktop5:ItemType>
             <desktop5:ItemType Type=".epk">
-              <desktop5:Verb Id="PMLUnpackEpk" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
+              <desktop5:Verb Id="PMLUnpack" Clsid="BC42804E-9E9B-4A9D-99E2-8A79067F2472" />
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>
