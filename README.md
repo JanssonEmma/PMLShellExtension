@@ -13,7 +13,6 @@ Sie ändert weder Client und Server noch die vorhandenen klassischen Registry-Ei
    öffnen, das den Explorer verwendet. Nur eigene, vertrauenswürdige Builddateien installieren.
 
 ```powershell
-Set-Location 'F:\M2NewClassic\Source\tools\PMLShellExtension'
 .\Install.ps1
 ```
 
@@ -51,7 +50,6 @@ Die Erweiterung übernimmt weder Signierung noch Freigabe von Client-Packs.
 In Windows PowerShell 5.1 mit dem Benutzerkonto der Installation ausführen.
 
 ```powershell
-Set-Location 'F:\M2NewClassic\Source\tools\PMLShellExtension'
 .\Uninstall.ps1
 ```
 
