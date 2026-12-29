@@ -1,7 +1,6 @@
 # PackMakerLite im Windows-11-Kontextmenü
 
 Die Lösung ist ein separates lokales Entwicklerwerkzeug für Windows 11 x64.
-Sie ändert weder Client und Server noch die vorhandenen klassischen Registry-Einträge.
 
 ## Erstellen und installieren
 
@@ -43,7 +42,6 @@ automatisch. Bei Fehlern bleibt der Exitcode bis zum Tastendruck sichtbar.
 Änderungen an den alten BAT-Dateien wirken nur auf die klassischen Einträge.
 Für das Entpacken sollten beide Teile des Archivs im selben Ordner liegen.
 PackMakerLite bestimmt, welche Ausgabedateien entstehen und ob es sie überschreibt.
-Die Erweiterung übernimmt weder Signierung noch Freigabe von Client-Packs.
 
 ## Entfernen
 
